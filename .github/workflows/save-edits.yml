@@ -11,12 +11,12 @@ jobs:
   save:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Download the Sheets
         run: |
           mkdir -p data
-          curl -fsSL "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRkLST_TXsk5t7tS2po2vRnb-DhBQiKyrZnBsw6b37XxoZdDAsOZq-RoaaSX1q5WXV-bCB6C-oHwuv/pub?output=csv" -o data/members.csv
-          curl -fsSL "https://docs.google.com/spreadsheets/d/e/2PACX-1vRjEOG5xghHctEeTsV4A56c0TKtakA3quH2hp4IxbbesQWP1s_Jb9EyMUJzKFFbebyzZ7z9IKlHaVeM/pub?output=csv" -o data/wiki.csv
+          curl -fsSL --retry 5 --retry-delay 20 --retry-all-errors "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRkLST_TXsk5t7tS2po2vRnb-DhBQiKyrZnBsw6b37XxoZdDAsOZq-RoaaSX1q5WXV-bCB6C-oHwuv/pub?output=csv" -o data/members.csv
+          curl -fsSL --retry 5 --retry-delay 20 --retry-all-errors "https://docs.google.com/spreadsheets/d/e/2PACX-1vRjEOG5xghHctEeTsV4A56c0TKtakA3quH2hp4IxbbesQWP1s_Jb9EyMUJzKFFbebyzZ7z9IKlHaVeM/pub?output=csv" -o data/wiki.csv
       - name: Save them in the site
         run: |
           git config user.name "kotcoop-bot"
